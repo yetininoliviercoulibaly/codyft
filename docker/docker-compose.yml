@@ -1,0 +1,77 @@
+# Codyft Docker Stack
+# Compose Specification format (no version: field)
+#
+# Usage:
+#   cp .env.example .env   # fill in your API keys
+#   docker compose up -d
+
+services:
+  browser:
+    image: coollabsio/openclaw-browser:latest
+    shm_size: "2g"
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=UTC
+      - ENABLE_REMOTE_DEBUGGING=true
+    volumes:
+      - browser_data:/config
+    networks:
+      - codyft-internal
+    restart: unless-stopped
+
+  openclaw:
+    image: coollabsio/openclaw:${OPENCLAW_VERSION:-latest}
+    ports:
+      - "8080:8080"
+    env_file: .env
+    depends_on:
+      - browser
+    volumes:
+      - openclaw_data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - codyft-internal
+    restart: unless-stopped
+
+  codyft:
+    build:
+      context: ../runner
+      dockerfile: ../docker/codyft/Dockerfile
+    depends_on:
+      openclaw:
+        condition: service_healthy
+    env_file: .env
+    volumes:
+      - ./config:/app/config:ro
+    networks:
+      - codyft-internal
+    profiles:
+      - run
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - codyft-internal
+    restart: unless-stopped
+
+networks:
+  codyft-internal:
+    driver: bridge
+
+volumes:
+  browser_data:
+  openclaw_data:
+  redis_data:

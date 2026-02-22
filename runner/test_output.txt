@@ -1,0 +1,853 @@
+TAP version 13
+# Subtest: OpenClawAdapter implements MessagingAdapter
+    # Subtest: can be assigned to MessagingAdapter type
+    ok 1 - can be assigned to MessagingAdapter type
+      ---
+      duration_ms: 1.1366
+      type: 'test'
+      ...
+    # Subtest: receiveMessage() returns null for empty context
+    ok 2 - receiveMessage() returns null for empty context
+      ---
+      duration_ms: 0.3376
+      type: 'test'
+      ...
+    # Subtest: sendMessage() resolves without error
+    ok 3 - sendMessage() resolves without error
+      ---
+      duration_ms: 0.7946
+      type: 'test'
+      ...
+    # Subtest: acknowledge() resolves without error
+    ok 4 - acknowledge() resolves without error
+      ---
+      duration_ms: 0.3867
+      type: 'test'
+      ...
+    1..4
+ok 1 - OpenClawAdapter implements MessagingAdapter
+  ---
+  duration_ms: 4.1455
+  type: 'suite'
+  ...
+# Subtest: StandaloneAdapter implements MessagingAdapter
+    # Subtest: can be assigned to MessagingAdapter type
+    ok 1 - can be assigned to MessagingAdapter type
+      ---
+      duration_ms: 0.322
+      type: 'test'
+      ...
+    # Subtest: receiveMessage() returns null (standalone has no incoming messages)
+    ok 2 - receiveMessage() returns null (standalone has no incoming messages)
+      ---
+      duration_ms: 0.1697
+      type: 'test'
+      ...
+    # Subtest: sendMessage() writes content to stdout for text format
+    ok 3 - sendMessage() writes content to stdout for text format
+      ---
+      duration_ms: 0.3311
+      type: 'test'
+      ...
+    # Subtest: sendMessage() prefixes markdown content with [md]
+    ok 4 - sendMessage() prefixes markdown content with [md]
+      ---
+      duration_ms: 0.3724
+      type: 'test'
+      ...
+    # Subtest: acknowledge() resolves without error (no-op)
+    ok 5 - acknowledge() resolves without error (no-op)
+      ---
+      duration_ms: 0.3443
+      type: 'test'
+      ...
+    1..5
+ok 2 - StandaloneAdapter implements MessagingAdapter
+  ---
+  duration_ms: 2.1906
+  type: 'suite'
+  ...
+# Subtest: OpenClawAdapter.receiveMessage
+    # Subtest: parses valid OPENCLAW_CONTEXT JSON
+    ok 1 - parses valid OPENCLAW_CONTEXT JSON
+      ---
+      duration_ms: 1.3757
+      type: 'test'
+      ...
+    # Subtest: returns null when context is empty JSON
+    ok 2 - returns null when context is empty JSON
+      ---
+      duration_ms: 0.2028
+      type: 'test'
+      ...
+    # Subtest: returns null when context is invalid JSON
+    ok 3 - returns null when context is invalid JSON
+      ---
+      duration_ms: 0.209
+      type: 'test'
+      ...
+    # Subtest: returns null when message has no text
+    ok 4 - returns null when message has no text
+      ---
+      duration_ms: 0.2756
+      type: 'test'
+      ...
+    1..4
+ok 3 - OpenClawAdapter.receiveMessage
+  ---
+  duration_ms: 3.3231
+  type: 'suite'
+  ...
+# Subtest: OpenClawAdapter.sendMessage
+    # Subtest: outputs masked JSON to stdout
+    ok 1 - outputs masked JSON to stdout
+      ---
+      duration_ms: 1.6615
+      type: 'test'
+      ...
+    # Subtest: never outputs raw secrets
+    ok 2 - never outputs raw secrets
+      ---
+      duration_ms: 1.095
+      type: 'test'
+      ...
+    1..2
+ok 4 - OpenClawAdapter.sendMessage
+  ---
+  duration_ms: 3.0473
+  type: 'suite'
+  ...
+# Subtest: OpenClawAdapter.acknowledge
+    # Subtest: outputs ack JSON to stdout
+    ok 1 - outputs ack JSON to stdout
+      ---
+      duration_ms: 0.7417
+      type: 'test'
+      ...
+    1..1
+ok 5 - OpenClawAdapter.acknowledge
+  ---
+  duration_ms: 1.0218
+  type: 'suite'
+  ...
+# Subtest: loadConfigFile
+    # Subtest: loads a valid config file and returns all defaults
+    ok 1 - loads a valid config file and returns all defaults
+      ---
+      duration_ms: 15.0588
+      type: 'test'
+      ...
+    # Subtest: throws when config file does not exist
+    ok 2 - throws when config file does not exist
+      ---
+      duration_ms: 0.6553
+      type: 'test'
+      ...
+    # Subtest: throws when defaults section is missing
+    ok 3 - throws when defaults section is missing
+      ---
+      duration_ms: 3.7331
+      type: 'test'
+      ...
+    1..3
+ok 6 - loadConfigFile
+  ---
+  duration_ms: 20.6175
+  type: 'suite'
+  ...
+# Subtest: resolveConfig — project overrides
+    # Subtest: project-level values override global defaults
+    ok 1 - project-level values override global defaults
+      ---
+      duration_ms: 6.1562
+      type: 'test'
+      ...
+    # Subtest: deep merge handles nested objects (notifications, limits)
+    ok 2 - deep merge handles nested objects (notifications, limits)
+      ---
+      duration_ms: 4.0588
+      type: 'test'
+      ...
+    1..2
+ok 7 - resolveConfig — project overrides
+  ---
+  duration_ms: 10.5606
+  type: 'suite'
+  ...
+# Subtest: resolveConfig — task overrides
+    # Subtest: task-level values override both project and global
+    ok 1 - task-level values override both project and global
+      ---
+      duration_ms: 6.002
+      type: 'test'
+      ...
+    # Subtest: task overrides work without a project name
+    ok 2 - task overrides work without a project name
+      ---
+      duration_ms: 5.1105
+      type: 'test'
+      ...
+    1..2
+ok 8 - resolveConfig — task overrides
+  ---
+  duration_ms: 11.5737
+  type: 'suite'
+  ...
+# Subtest: getPreset
+    # Subtest: conservative preset returns correct values
+    ok 1 - conservative preset returns correct values
+      ---
+      duration_ms: 0.1993
+      type: 'test'
+      ...
+    # Subtest: balanced preset throws MVP restriction error
+    ok 2 - balanced preset throws MVP restriction error
+      ---
+      duration_ms: 0.2589
+      type: 'test'
+      ...
+    # Subtest: yolo preset throws MVP restriction error
+    ok 3 - yolo preset throws MVP restriction error
+      ---
+      duration_ms: 0.3067
+      type: 'test'
+      ...
+    # Subtest: returned preset is a deep copy — mutations do not corrupt the original
+    ok 4 - returned preset is a deep copy — mutations do not corrupt the original
+      ---
+      duration_ms: 0.1238
+      type: 'test'
+      ...
+    1..4
+ok 9 - getPreset
+  ---
+  duration_ms: 1.1515
+  type: 'suite'
+  ...
+# Subtest: resolveConfig — fallback behavior
+    # Subtest: unrecognized project name falls back to defaults
+    ok 1 - unrecognized project name falls back to defaults
+      ---
+      duration_ms: 4.032
+      type: 'test'
+      ...
+    # Subtest: resolves defaults when no project specified
+    ok 2 - resolves defaults when no project specified
+      ---
+      duration_ms: 4.0253
+      type: 'test'
+      ...
+    # Subtest: task override with null clears a value
+    ok 3 - task override with null clears a value
+      ---
+      duration_ms: 4.8702
+      type: 'test'
+      ...
+    1..3
+ok 10 - resolveConfig — fallback behavior
+  ---
+  duration_ms: 13.1693
+  type: 'suite'
+  ...
+# Cloning into 'C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\lifecycle-seed'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+# To C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\lifecycle-bare
+#  * [new branch]      HEAD -> main
+# Cloning into 'C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\stale-seed'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# warning: in the working copy of 'f.md', LF will be replaced by CRLF the next time Git touches it
+# To C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\stale-test-bare
+#  * [new branch]      HEAD -> main
+# Cloning into 'C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\rollback-seed'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# warning: in the working copy of 'original.md', LF will be replaced by CRLF the next time Git touches it
+# To C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\rollback-test-bare
+#  * [new branch]      HEAD -> main
+# Cloning into 'C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\nochange-seed'...
+# warning: You appear to have cloned an empty repository.
+# done.
+# warning: in the working copy of 'f.md', LF will be replaced by CRLF the next time Git touches it
+# To C:\\Users\\yetin\\AppData\\Local\\Temp\\codyft-git-mgr-test-1771640610268\\nochange-test-bare
+#  * [new branch]      HEAD -> main
+# Subtest: GitManager.buildRepoUrl
+    # Subtest: constructs GitHub HTTPS URL from owner/repo
+    ok 1 - constructs GitHub HTTPS URL from owner/repo
+      ---
+      duration_ms: 1.1136
+      type: 'test'
+      ...
+    # Subtest: returns HTTPS URL as-is
+    ok 2 - returns HTTPS URL as-is
+      ---
+      duration_ms: 0.2778
+      type: 'test'
+      ...
+    # Subtest: returns git@ SSH URL as-is
+    ok 3 - returns git@ SSH URL as-is
+      ---
+      duration_ms: 0.3965
+      type: 'test'
+      ...
+    # Subtest: injects GITHUB_TOKEN into URL when set
+    ok 4 - injects GITHUB_TOKEN into URL when set
+      ---
+      duration_ms: 0.5403
+      type: 'test'
+      ...
+    1..4
+ok 11 - GitManager.buildRepoUrl
+  ---
+  duration_ms: 4.0147
+  type: 'suite'
+  ...
+# Subtest: GitManager branch safety
+    # Subtest: codyft/{taskId} is not main or master
+    ok 1 - codyft/{taskId} is not main or master
+      ---
+      duration_ms: 0.2854
+      type: 'test'
+      ...
+    1..1
+ok 12 - GitManager branch safety
+  ---
+  duration_ms: 0.5423
+  type: 'suite'
+  ...
+# Subtest: GitManager commit message format
+    # Subtest: formats commit message correctly
+    ok 1 - formats commit message correctly
+      ---
+      duration_ms: 0.2113
+      type: 'test'
+      ...
+    # Subtest: truncates long descriptions at 72 chars
+    ok 2 - truncates long descriptions at 72 chars
+      ---
+      duration_ms: 1.1864
+      type: 'test'
+      ...
+    1..2
+ok 13 - GitManager commit message format
+  ---
+  duration_ms: 1.6321
+  type: 'suite'
+  ...
+# Subtest: GitManager URL sanitization
+    # Subtest: replaces token in URL with *** in error messages
+    ok 1 - replaces token in URL with *** in error messages
+      ---
+      duration_ms: 0.2449
+      type: 'test'
+      ...
+    1..1
+ok 14 - GitManager URL sanitization
+  ---
+  duration_ms: 0.3651
+  type: 'suite'
+  ...
+# Subtest: GitManager integration
+    # Subtest: prepare + commit + cleanup lifecycle on local repo
+    not ok 1 - prepare + commit + cleanup lifecycle on local repo
+      ---
+      duration_ms: 923.5525
+      type: 'test'
+      location: 'C:\\Source\\codyft\\runner\\dist\\engine\\git-manager.test.js:177:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Clone failed: Cloning into 'C:\Users\yetin\AppData\Local\Temp\codyft\codyft-2026-02-21-integ'...
+        remote: Not Found
+        fatal: repository 'https://github.com/C:\Users\yetin\AppData\Local\Temp\codyft-git-mgr-test-1771640610268\lifecycle-bare.git/' not found
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Source/codyft/runner/dist/engine/git-manager.test.js:204:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: prepare removes stale directory from previous crash
+    not ok 2 - prepare removes stale directory from previous crash
+      ---
+      duration_ms: 864.7217
+      type: 'test'
+      location: 'C:\\Source\\codyft\\runner\\dist\\engine\\git-manager.test.js:231:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Clone failed: Cloning into 'C:\Users\yetin\AppData\Local\Temp\codyft\codyft-2026-02-21-stale'...
+        remote: Not Found
+        fatal: repository 'https://github.com/C:\Users\yetin\AppData\Local\Temp\codyft-git-mgr-test-1771640610268\stale-test-bare.git/' not found
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Source/codyft/runner/dist/engine/git-manager.test.js:265:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: rollback restores working directory to HEAD state
+    not ok 3 - rollback restores working directory to HEAD state
+      ---
+      duration_ms: 872.3566
+      type: 'test'
+      location: 'C:\\Source\\codyft\\runner\\dist\\engine\\git-manager.test.js:273:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Clone failed: Cloning into 'C:\Users\yetin\AppData\Local\Temp\codyft\codyft-2026-02-21-rollback'...
+        remote: Not Found
+        fatal: repository 'https://github.com/C:\Users\yetin\AppData\Local\Temp\codyft-git-mgr-test-1771640610268\rollback-test-bare.git/' not found
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Source/codyft/runner/dist/engine/git-manager.test.js:300:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: commit with no changes returns error
+    not ok 4 - commit with no changes returns error
+      ---
+      duration_ms: 898.3246
+      type: 'test'
+      location: 'C:\\Source\\codyft\\runner\\dist\\engine\\git-manager.test.js:316:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Clone failed: Cloning into 'C:\Users\yetin\AppData\Local\Temp\codyft\codyft-2026-02-21-nochange'...
+        remote: Not Found
+        fatal: repository 'https://github.com/C:\Users\yetin\AppData\Local\Temp\codyft-git-mgr-test-1771640610268\nochange-test-bare.git/' not found
+        
+        false !== true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Source/codyft/runner/dist/engine/git-manager.test.js:343:16)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    1..4
+not ok 15 - GitManager integration
+  ---
+  duration_ms: 3559.3856
+  type: 'suite'
+  location: 'C:\\Source\\codyft\\runner\\dist\\engine\\git-manager.test.js:171:1'
+  failureType: 'subtestsFailed'
+  error: '4 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: maskSecrets
+    # Subtest: masks known secret values in text
+    ok 1 - masks known secret values in text
+      ---
+      duration_ms: 3.4503
+      type: 'test'
+      ...
+    # Subtest: masks multiple secrets in same string
+    ok 2 - masks multiple secrets in same string
+      ---
+      duration_ms: 1.9448
+      type: 'test'
+      ...
+    # Subtest: masks partial matches (substring)
+    ok 3 - masks partial matches (substring)
+      ---
+      duration_ms: 1.7159
+      type: 'test'
+      ...
+    # Subtest: returns unchanged text when no secrets loaded
+    ok 4 - returns unchanged text when no secrets loaded
+      ---
+      duration_ms: 1.7242
+      type: 'test'
+      ...
+    # Subtest: handles empty string input
+    ok 5 - handles empty string input
+      ---
+      duration_ms: 1.4048
+      type: 'test'
+      ...
+    # Subtest: masks CODYFT_SECRET_* prefixed env vars
+    ok 6 - masks CODYFT_SECRET_* prefixed env vars
+      ---
+      duration_ms: 0.8379
+      type: 'test'
+      ...
+    # Subtest: masks longer secrets first to prevent partial replacement
+    ok 7 - masks longer secrets first to prevent partial replacement
+      ---
+      duration_ms: 1.9119
+      type: 'test'
+      ...
+    1..7
+ok 16 - maskSecrets
+  ---
+  duration_ms: 14.7223
+  type: 'suite'
+  ...
+# Subtest: StandaloneMode implements ExecutionMode
+    # Subtest: can be assigned to ExecutionMode type
+    ok 1 - can be assigned to ExecutionMode type
+      ---
+      duration_ms: 2.0768
+      type: 'test'
+      ...
+    # Subtest: getName() returns "standalone"
+    ok 2 - getName() returns "standalone"
+      ---
+      duration_ms: 0.3396
+      type: 'test'
+      ...
+    # Subtest: isAvailable() returns boolean based on ANTHROPIC_API_KEY env var
+    ok 3 - isAvailable() returns boolean based on ANTHROPIC_API_KEY env var
+      ---
+      duration_ms: 0.5052
+      type: 'test'
+      ...
+    # Subtest: sendPrompt() returns placeholder LlmResponse
+    ok 4 - sendPrompt() returns placeholder LlmResponse
+      ---
+      duration_ms: 0.5227
+      type: 'test'
+      ...
+    1..4
+ok 17 - StandaloneMode implements ExecutionMode
+  ---
+  duration_ms: 5.3202
+  type: 'suite'
+  ...
+# Subtest: GatewayMode implements ExecutionMode
+    # Subtest: can be assigned to ExecutionMode type
+    ok 1 - can be assigned to ExecutionMode type
+      ---
+      duration_ms: 0.5109
+      type: 'test'
+      ...
+    # Subtest: getName() returns "gateway"
+    ok 2 - getName() returns "gateway"
+      ---
+      duration_ms: 0.1775
+      type: 'test'
+      ...
+    # Subtest: isAvailable() returns false (not available in MVP)
+    ok 3 - isAvailable() returns false (not available in MVP)
+      ---
+      duration_ms: 0.2664
+      type: 'test'
+      ...
+    # Subtest: sendPrompt() throws error (not implemented)
+    ok 4 - sendPrompt() throws error (not implemented)
+      ---
+      duration_ms: 0.8311
+      type: 'test'
+      ...
+    1..4
+ok 18 - GatewayMode implements ExecutionMode
+  ---
+  duration_ms: 2.2387
+  type: 'suite'
+  ...
+# Subtest: SecretsManager
+    # Subtest: getSecret returns env var value when set
+    ok 1 - getSecret returns env var value when set
+      ---
+      duration_ms: 2.7729
+      type: 'test'
+      ...
+    # Subtest: getSecret returns undefined when not set
+    ok 2 - getSecret returns undefined when not set
+      ---
+      duration_ms: 0.7347
+      type: 'test'
+      ...
+    # Subtest: getSecret returns undefined for empty string
+    ok 3 - getSecret returns undefined for empty string
+      ---
+      duration_ms: 1.8994
+      type: 'test'
+      ...
+    # Subtest: requireSecret throws when env var missing
+    ok 4 - requireSecret throws when env var missing
+      ---
+      duration_ms: 2.3541
+      type: 'test'
+      ...
+    # Subtest: requireSecret returns value when env var present
+    ok 5 - requireSecret returns value when env var present
+      ---
+      duration_ms: 1.304
+      type: 'test'
+      ...
+    # Subtest: getAnthropicKey delegates to requireSecret
+    ok 6 - getAnthropicKey delegates to requireSecret
+      ---
+      duration_ms: 1.2338
+      type: 'test'
+      ...
+    # Subtest: getAnthropicKey throws when key missing
+    ok 7 - getAnthropicKey throws when key missing
+      ---
+      duration_ms: 1.4144
+      type: 'test'
+      ...
+    # Subtest: getGithubToken delegates to requireSecret
+    ok 8 - getGithubToken delegates to requireSecret
+      ---
+      duration_ms: 1.695
+      type: 'test'
+      ...
+    # Subtest: getGithubToken throws when token missing
+    ok 9 - getGithubToken throws when token missing
+      ---
+      duration_ms: 0.7478
+      type: 'test'
+      ...
+    # Subtest: listAvailableSecrets returns names of set secrets
+    ok 10 - listAvailableSecrets returns names of set secrets
+      ---
+      duration_ms: 1.3107
+      type: 'test'
+      ...
+    # Subtest: listAvailableSecrets excludes unset secrets
+    ok 11 - listAvailableSecrets excludes unset secrets
+      ---
+      duration_ms: 0.7424
+      type: 'test'
+      ...
+    1..11
+ok 19 - SecretsManager
+  ---
+  duration_ms: 18.2991
+  type: 'suite'
+  ...
+# Subtest: parseTaskFile
+    # Subtest: parses valid YAML with all fields
+    ok 1 - parses valid YAML with all fields
+      ---
+      duration_ms: 13.501
+      type: 'test'
+      ...
+    # Subtest: parses valid YAML with config overrides
+    ok 2 - parses valid YAML with config overrides
+      ---
+      duration_ms: 4.1393
+      type: 'test'
+      ...
+    # Subtest: defaults type to implement when not specified
+    ok 3 - defaults type to implement when not specified
+      ---
+      duration_ms: 2.6714
+      type: 'test'
+      ...
+    # Subtest: returns error for missing description
+    ok 4 - returns error for missing description
+      ---
+      duration_ms: 4.1809
+      type: 'test'
+      ...
+    # Subtest: returns error for missing repo
+    ok 5 - returns error for missing repo
+      ---
+      duration_ms: 3.7001
+      type: 'test'
+      ...
+    # Subtest: returns error for missing branch_name
+    ok 6 - returns error for missing branch_name
+      ---
+      duration_ms: 2.6287
+      type: 'test'
+      ...
+    # Subtest: collects all errors when multiple fields are missing
+    ok 7 - collects all errors when multiple fields are missing
+      ---
+      duration_ms: 3.1055
+      type: 'test'
+      ...
+    # Subtest: returns error for invalid task type
+    ok 8 - returns error for invalid task type
+      ---
+      duration_ms: 2.365
+      type: 'test'
+      ...
+    # Subtest: returns error for invalid branch_name format
+    ok 9 - returns error for invalid branch_name format
+      ---
+      duration_ms: 2.3327
+      type: 'test'
+      ...
+    # Subtest: returns error when file does not exist
+    ok 10 - returns error when file does not exist
+      ---
+      duration_ms: 0.5549
+      type: 'test'
+      ...
+    # Subtest: returns error for malformed YAML
+    ok 11 - returns error for malformed YAML
+      ---
+      duration_ms: 2.9948
+      type: 'test'
+      ...
+    # Subtest: returns error when top-level task key is missing
+    ok 12 - returns error when top-level task key is missing
+      ---
+      duration_ms: 2.4404
+      type: 'test'
+      ...
+    # Subtest: returns error when task value is a string
+    ok 13 - returns error when task value is a string
+      ---
+      duration_ms: 1.8453
+      type: 'test'
+      ...
+    1..13
+ok 20 - parseTaskFile
+  ---
+  duration_ms: 53.0191
+  type: 'suite'
+  ...
+# Subtest: generateTaskId
+    # Subtest: produces sequential IDs within same date
+    ok 1 - produces sequential IDs within same date
+      ---
+      duration_ms: 0.247
+      type: 'test'
+      ...
+    # Subtest: resets counter for new date
+    ok 2 - resets counter for new date
+      ---
+      duration_ms: 0.172
+      type: 'test'
+      ...
+    1..2
+ok 21 - generateTaskId
+  ---
+  duration_ms: 0.5518
+  type: 'suite'
+  ...
+# Subtest: validateTaskInput
+    # Subtest: returns empty array for valid input
+    ok 1 - returns empty array for valid input
+      ---
+      duration_ms: 0.1947
+      type: 'test'
+      ...
+    # Subtest: rejects config that is an array
+    ok 2 - rejects config that is an array
+      ---
+      duration_ms: 0.1349
+      type: 'test'
+      ...
+    # Subtest: rejects repo without slash
+    ok 3 - rejects repo without slash
+      ---
+      duration_ms: 0.1464
+      type: 'test'
+      ...
+    # Subtest: rejects branch_name with double dots
+    ok 4 - rejects branch_name with double dots
+      ---
+      duration_ms: 0.1167
+      type: 'test'
+      ...
+    # Subtest: rejects branch_name with leading slash
+    ok 5 - rejects branch_name with leading slash
+      ---
+      duration_ms: 0.1101
+      type: 'test'
+      ...
+    # Subtest: rejects branch_name with trailing slash
+    ok 6 - rejects branch_name with trailing slash
+      ---
+      duration_ms: 0.1124
+      type: 'test'
+      ...
+    # Subtest: rejects branch_name with consecutive slashes
+    ok 7 - rejects branch_name with consecutive slashes
+      ---
+      duration_ms: 0.1103
+      type: 'test'
+      ...
+    # Subtest: accepts valid branch names with dots and slashes
+    ok 8 - accepts valid branch names with dots and slashes
+      ---
+      duration_ms: 0.0957
+      type: 'test'
+      ...
+    1..8
+ok 22 - validateTaskInput
+  ---
+  duration_ms: 1.2537
+  type: 'suite'
+  ...
+# Subtest: readTaskFile
+    # Subtest: reads and parses a valid task file
+    ok 1 - reads and parses a valid task file
+      ---
+      duration_ms: 2.1648
+      type: 'test'
+      ...
+    # Subtest: throws for nonexistent file
+    ok 2 - throws for nonexistent file
+      ---
+      duration_ms: 0.7033
+      type: 'test'
+      ...
+    # Subtest: throws for missing task key
+    ok 3 - throws for missing task key
+      ---
+      duration_ms: 2.0158
+      type: 'test'
+      ...
+    # Subtest: throws when task value is not an object
+    ok 4 - throws when task value is not an object
+      ---
+      duration_ms: 3.6622
+      type: 'test'
+      ...
+    # Subtest: throws when task value is an array
+    ok 5 - throws when task value is an array
+      ---
+      duration_ms: 2.5573
+      type: 'test'
+      ...
+    1..5
+ok 23 - readTaskFile
+  ---
+  duration_ms: 13.3316
+  type: 'suite'
+  ...
+1..23
+# tests 96
+# suites 23
+# pass 92
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3788.3352

@@ -1,0 +1,92 @@
+# generated: 2026-02-20
+# project: codyft
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: docs/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-02-20
+project: codyft
+project_key: NOKEY
+tracking_system: file-system
+story_location: docs/implementation-artifacts
+
+development_status:
+  # Epic 1: Project Scaffolding & Runner Foundation
+  epic-1: done
+  1-1-initialize-openclaw-skill-project: done
+  1-2-configuration-system-3-level-inheritance: done
+  1-3-agnostic-abstractions-agentrunner-adapters-modes: done
+  1-4-openclaw-adapter-secrets-integration: done
+  1-5-docker-self-install-script: done
+  epic-1-retrospective: optional
+
+  # Epic 2: Single Task Execution (Night Engine Core)
+  epic-2: in-progress
+  2-1-yaml-task-parser-sleep-queue-mvp: done
+  2-2-git-manager-isolated-clone-structured-workflow: done
+  2-3-cc-runner-claude-code-cli-wrapper: ready-for-dev
+  2-4-execution-modes-review-only-implement: ready-for-dev
+  2-5-audit-logger-task-lifecycle: ready-for-dev
+  2-6-deferred-execution-force-stop: ready-for-dev
+  epic-2-retrospective: optional
+
+  # Epic 3: Quality Gate & Safe Delivery
+  epic-3: in-progress
+  3-1-automated-test-execution-check-gate-mvp: ready-for-dev
+  3-2-protected-paths-detection-auto-rollback: backlog
+  3-3-validation-failure-rollback-behavior-policy: backlog
+  3-4-pr-creation-intelligent-loop-detection: backlog
+  epic-3-retrospective: optional
+
+  # Epic 4: Morning Report & Feedback Loop
+  epic-4: backlog
+  4-1-morning-report-generation: backlog
+  4-2-telegram-delivery-via-openclaw: backlog
+  epic-4-retrospective: optional
+
+  # Epic 5: SaaS Dashboard & Gateway Mode
+  epic-5: backlog
+  5-1-saas-backend-scaffolding-net-10-hexagonal: backlog
+  5-2-gateway-mode-zero-secret-cost-cap: backlog
+  5-3-task-history-dashboard: backlog
+  5-4-finops-metrics-visual-configuration: backlog
+  5-5-rest-api-webhook-integration: backlog
+  epic-5-retrospective: optional
+
+  # Epic 6: Advanced Runner (V2)
+  epic-6: backlog
+  6-1-natural-language-task-parser-nlp: backlog
+  6-2-multi-task-queue-prioritization-full-sleep-queue: backlog
+  6-3-advanced-check-gate-linters-typecheckers-self-review: backlog
+  6-4-interactive-messaging-actions-merge-diff-rollback: backlog
+  6-5-extended-platform-support-whatsapp-gitlab-bitbucket: backlog
+  epic-6-retrospective: optional

@@ -1,0 +1,15 @@
+{
+  "story_id": "2-3",
+  "branch": "feature/2-3",
+  "started_at": "2026-02-22T18:00:00+01:00",
+  "last_phase_completed": "none",
+  "phases": {
+    "git-init": "failed",
+    "story": "pending",
+    "atdd": "pending",
+    "dev": "pending",
+    "review": "pending",
+    "trace": "pending",
+    "git-close": "pending"
+  }
+}

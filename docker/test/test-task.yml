@@ -1,0 +1,15 @@
+# Codyft Test Task — First-Run Validation
+# This task is for verifying the Docker stack works end-to-end.
+# Type: review-only (safest — no code modifications).
+#
+# Usage:
+#   After running `docker compose up -d`, use this task to validate
+#   that the Codyft runner can receive and process a task.
+#
+# To test with your own repo, replace the repo field below.
+
+id: test-001
+type: review-only
+description: "Review the README.md file and report its structure"
+repo: https://github.com/octocat/Hello-World
+branch_name: codyft/test-review

@@ -1,0 +1,31 @@
+# Codyft Configuration — Docker Deployment
+# 3-Level Inheritance: Global (defaults) > Project > Task
+# Secrets are NEVER stored here — they come from .env via Docker environment.
+
+defaults:
+  autonomy: conservative
+  branch_strategy: feature-branch
+  on_failure: notify-and-wait
+  merge: never-auto
+  notifications:
+    on_task_complete: false
+    on_blocker: true
+    on_all_done: true
+  limits:
+    max_tokens_per_night: 500000
+    max_duration_hours: 6
+    stop_before: "06:00"
+
+# Per-project overrides — each key is a project name.
+# Only specified fields override the global defaults.
+# Example:
+#   my-project:
+#     autonomy: conservative
+#     required_checks:
+#       - tests
+#     protected_paths:
+#       - src/core/domain/**
+#       - .env*
+#     limits:
+#       max_duration_hours: 2
+projects: {}
